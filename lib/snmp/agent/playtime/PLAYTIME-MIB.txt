@@ -1,0 +1,47 @@
+PLAYTIME-MIB DEFINITIONS ::= BEGIN
+
+IMPORTS
+    MODULE-IDENTITY, OBJECT-TYPE, NOTIFICATION-TYPE,
+    Integer32, enterprises
+        FROM SNMPv2-SMI
+    MODULE-COMPLIANCE, OBJECT-GROUP, NOTIFICATION-GROUP
+        FROM SNMPv2-CONF;
+
+playtimeMIB MODULE-IDENTITY
+    LAST-UPDATED "202511100000Z"
+    ORGANIZATION "SNMP Agent Playtime"
+    CONTACT-INFO
+        "Email: support@example.com"
+    DESCRIPTION
+        "MIB module for SNMP Agent Playtime - provides a random number generator OID"
+    REVISION     "202511100000Z"
+    DESCRIPTION
+        "Initial version"
+    ::= { mib-2 999 }
+
+-- Object Definitions
+
+playtimeObjects OBJECT IDENTIFIER ::= { playtimeMIB 1 }
+playtimeNotifications OBJECT IDENTIFIER ::= { playtimeMIB 2 }
+
+randomNumber OBJECT-TYPE
+    SYNTAX      Integer32 (0..1000)
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION
+        "A random integer between 0 and 1000, generated on each request.
+         This value changes on every GET request and is also sent in
+         periodic trap notifications."
+    ::= { playtimeObjects 1 }
+
+-- Notification Definitions
+
+randomNumberTrap NOTIFICATION-TYPE
+    OBJECTS     { randomNumber }
+    STATUS      current
+    DESCRIPTION
+        "This trap is sent periodically (default every 15 seconds) to
+         configured trap targets, containing the current random number value."
+    ::= { playtimeNotifications 1 }
+
+END

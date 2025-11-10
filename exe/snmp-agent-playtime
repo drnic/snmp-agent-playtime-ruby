@@ -1,0 +1,5 @@
+#!/usr/bin/env ruby
+
+require "snmp/agent/playtime"
+
+Snmp::Agent::Playtime::CLI.new(ARGV).run
