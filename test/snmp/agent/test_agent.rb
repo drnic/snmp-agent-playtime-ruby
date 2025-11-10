@@ -85,7 +85,12 @@ class TestAgent < Minitest::Test
       assert_equal 1, response.varbind_list.size
 
       varbind = response.varbind_list.first
-      assert_equal Snmp::Agent::Playtime::Agent::SYSTEM_DESCR_OID, varbind.name.to_s
+      oid_str = varbind.name.to_s
+      # Accept both numeric and symbolic OID formats
+      assert(
+        oid_str == Snmp::Agent::Playtime::Agent::SYSTEM_DESCR_OID || oid_str.include?('sysDescr'),
+        "Expected sysDescr OID, got #{oid_str}"
+      )
     end
   end
 

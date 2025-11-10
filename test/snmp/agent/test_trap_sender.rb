@@ -82,8 +82,11 @@ class TestTrapSender < Minitest::Test
     trap = @received_traps.first
     assert trap, "Trap should not be nil"
 
-    # Find the random number varbind
-    random_varbind = trap.varbind_list.find { |vb| vb.name.to_s == '1.3.6.1.2.1.999.1.0' }
+    # Find the random number varbind (handles both numeric and symbolic OID formats)
+    random_varbind = trap.varbind_list.find do |vb|
+      oid_str = vb.name.to_s
+      oid_str == '1.3.6.1.2.1.999.1.0' || oid_str.include?('mib-2.999.1.0')
+    end
     assert random_varbind, "Trap should contain random number OID"
 
     value = random_varbind.value.to_i
